@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lik Ren Tai: applied data scientist</title>
+<meta name="description" content="Open-data projects by Lik Ren Tai in environmental science and railway systems: interactive maps, case studies and scenario studies.">
+<style>
+/* ============================================================
+   SETTINGS: change these values to restyle the whole page
+   ============================================================ */
+:root {
+  --ink: #18222f;         /* <- body text */
+  --muted: #566273;       /* <- small notes */
+  --paper: #ffffff;       /* <- page background */
+  --rule: #dde2e8;        /* <- thin dividing lines */
+  --head: #12355b;        /* <- name and headings */
+  --env: #1b7a5a;         /* <- line colour: Environment and energy */
+  --rail: #c2410c;        /* <- line colour: Railways and transport */
+  --city: #6d3fa0;        /* <- line colour: Cities and people */
+  --text-size: 18px;      /* <- body text size */
+  --page-width: 960px;    /* <- widest the page gets */
+  --sans: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+
+/* Fonts are stored in the fonts folder, both under the SIL Open Font License */
+@font-face { font-family: "Source Sans 3"; src: url("fonts/source-sans-3-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url("fonts/source-sans-3-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url("fonts/source-sans-3-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Source Serif 4"; src: url("fonts/source-serif-4-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--serif); font-size: var(--text-size); line-height: 1.55; }
+.page { max-width: var(--page-width); margin: 0 auto; padding: 0 24px; }
+a { color: var(--head); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid var(--rail); outline-offset: 3px; border-radius: 2px; }
+p { margin: 0 0 12px; }
+h1, h2, h3, h4 { font-family: var(--sans); color: var(--head); line-height: 1.15; margin: 0; text-wrap: balance; }
+
+/* ---------- Introduction ---------- */
+header { padding: 64px 0 40px; }
+h1 { font-size: clamp(2.6rem, 7vw, 4.2rem); font-weight: 700; letter-spacing: -0.03em; }
+.role { font-family: var(--sans); font-weight: 600; font-size: 1.1rem; margin: 10px 0 24px; }
+.intro { font-size: 1.22rem; line-height: 1.5; }
+.photo { float: right; width: 110px; height: auto; margin: 0 0 16px 24px; border-radius: 6px; }
+
+/* ---------- Sections ---------- */
+main > section { border-top: 1px solid var(--rule); padding: 36px 0; }
+h2 { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 12px; }
+.note { font-family: var(--sans); font-weight: 400; font-size: 0.88rem; line-height: 1.5; color: var(--muted); }
+.note b { font-weight: 600; color: var(--ink); }
+.open { font-family: var(--sans); font-weight: 400; font-size: 0.88rem; color: var(--muted); }
+.open a { font-weight: 600; }
+
+/* ---------- Featured projects ---------- */
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 36px; margin-top: 28px; }
+.card img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.card h3 { font-size: 1.35rem; margin: 2px 0 8px; }
+.card p { margin-bottom: 8px; }
+.kind { font-family: var(--sans); font-weight: 400; font-size: 0.88rem; color: var(--muted); margin-top: 12px; }
+
+/* ---------- More projects: each theme is a line, each project a stop ---------- */
+.more { font-size: 1.35rem; margin: 56px 0 8px; }
+.theme { margin-top: 32px; }
+.env { --line: var(--env); } .rail { --line: var(--rail); } .city { --line: var(--city); }
+.theme-name { display: inline-block; background: var(--line); color: #fff; font-size: 1rem; font-weight: 600; padding: 7px 14px; border-radius: 4px; }
+.stop { position: relative; margin-left: 10px; padding: 22px 0 6px 34px; border-left: 5px solid var(--line); }
+.stop::before { content: ""; position: absolute; left: -12px; top: 26px; width: 13px; height: 13px; background: var(--paper); border: 3px solid var(--line); border-radius: 50%; }
+.stop:last-child { padding-bottom: 0; }
+.stop h4 { font-size: 1.12rem; font-weight: 600; margin-bottom: 5px; }
+.stop p { margin-bottom: 5px; }
+
+footer { border-top: 1px solid var(--rule); padding: 20px 0 48px; font-size: 0.85rem; color: var(--muted); }
+
+/* ---------- Phones ---------- */
+@media (max-width: 700px) {
+  :root { --text-size: 17px; }
+  header { padding: 40px 0 28px; }
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .stop { margin-left: 8px; padding-left: 24px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ============================================================
+       INTRODUCTION: edit here
+       ============================================================ -->
+  <header>
+    <!-- PHOTO: save a picture as images/photo.jpg, then remove the comment marks around the next line
+    <img class="photo" src="images/photo.jpg" alt="Lik Ren Tai">
+    -->
+    <h1>Lik Ren Tai</h1>
+    <p class="role">Applied data scientist · environmental science and railway systems</p>
+    <p class="intro">I use open data, statistics, simulation and interactive maps to study environmental change and railway systems. My recent papers look at mangrove loss, city heat, wildfire smoke and typhoons, station crowding and locomotive maintenance. Alongside them I build open-data projects, where I follow my curiosity, learn new methods and share what I find.</p>
+  </header>
+
+  <main>
+
+  <!-- ============================================================
+       PUBLICATIONS: edit here
+       ============================================================ -->
+  <section id="publications">
+    <h2>Publications</h2>
+    <p><a href="https://orcid.org/0009-0002-6667-3331">Full list on ORCID</a>, including preprints</p>
+  </section>
+
+  <!-- ============================================================
+       OPEN-DATA PROJECTS
+       ============================================================ -->
+  <section id="projects">
+    <h2>Open-data projects</h2>
+    <p>These are independent, exploratory projects built with open data. Each has an interactive page and a write-up covering the question, data, findings and limits. Case studies look at what has happened; scenario studies explore what could happen. They are not peer reviewed.</p>
+
+    <!-- ===== FEATURED PROJECTS: four blocks, each with a picture in the images folder ===== -->
+    <div class="cards">
+
+      <!-- FEATURED: hazetyphoon -->
+      <article class="card">
+        <a href="https://likrentai.github.io/hazetyphoon/case-study.html"><img src="images/hazetyphoon.jpg" alt="Map of orange smoke spreading from Indonesia into the circulation of Typhoon Choi-wan over the Pacific" width="1120" height="630"></a>
+        <p class="kind">Environment · Case study · November 2026</p>
+        <h3><a href="https://likrentai.github.io/hazetyphoon/case-study.html">Haze at the typhoon's door</a></h3>
+        <p>The 2026 Indonesian fires put more smoke into the zone where Pacific typhoons travel than any August and September since 2003.</p>
+        <p class="note"><b>Data:</b> NASA GEOS-FP and MERRA-2, ERA5, IBTrACS, NASA FIRMS. <b>Note:</b> Smoke figures come from models, compared with ground monitors where open data exists.</p>
+        <p class="open"><a href="https://likrentai.github.io/hazetyphoon/">Open the interactive page</a></p>
+      </article>
+
+      <!-- FEATURED: mttsunami -->
+      <article class="card">
+        <a href="https://likrentai.github.io/mttsunami/scenario-study.html"><img src="images/mttsunami.jpg" alt="3D view of a simulated tsunami crossing the South China Sea towards Hong Kong, Macau and Vietnam" width="1120" height="630"></a>
+        <p class="kind">Environment · Scenario study · December 2026</p>
+        <h3><a href="https://likrentai.github.io/mttsunami/scenario-study.html">Manila Trench tsunami: what if?</a></h3>
+        <p>With the sea half a metre higher, the same magnitude 9.0 earthquake floods nearly twice as much land in Macau.</p>
+        <p class="note"><b>Data:</b> GMRT sea floor, DeltaDTM ground heights, Overture Maps. <b>Note:</b> Invented earthquakes and a simplified model, compared with published studies. Not a hazard map.</p>
+        <p class="open"><a href="https://likrentai.github.io/mttsunami/">Open the interactive page</a></p>
+      </article>
+
+      <!-- FEATURED: klpriceskyline -->
+      <article class="card">
+        <a href="https://likrentai.github.io/klpriceskyline/case-study.html"><img src="images/klpriceskyline.jpg" alt="3D map of Kuala Lumpur with high-rise buildings coloured by sale price" width="1120" height="630"></a>
+        <p class="kind">Cities · Case study · December 2026</p>
+        <h3><a href="https://likrentai.github.io/klpriceskyline/case-study.html">KL Price Skyline</a></h3>
+        <p>Compared building by building, Kuala Lumpur's high-rise prices barely moved from 2021 to 2026. Headline jumps came mostly from which buildings sold.</p>
+        <p class="note"><b>Data:</b> NAPIC property transactions, OpenStreetMap. <b>Note:</b> 26,353 recorded sales, of which 17,556 were placed on their buildings.</p>
+        <p class="open"><a href="https://likrentai.github.io/klpriceskyline/">Open the interactive page</a></p>
+      </article>
+
+      <!-- FEATURED: koreanrail -->
+      <article class="card">
+        <a href="https://likrentai.github.io/koreanrail/case-study.html"><img src="images/koreanrail.jpg" alt="Bar chart of yearly high-speed rail riders at Busan station, KTX in blue and SRT in orange" width="1120" height="630"></a>
+        <p class="kind">Railways · Case study · November 2026</p>
+        <h3><a href="https://likrentai.github.io/koreanrail/case-study.html">A rival that grew the market</a></h3>
+        <p>After a second high-speed operator arrived in Korea, the stations it shared with KTX carried 36% more high-speed riders in 2019 than in 2016.</p>
+        <p class="note"><b>Data:</b> KORAIL and Korean Railway Statistics. <b>Note:</b> Yearly totals match KORAIL's published figures.</p>
+        <p class="open"><a href="https://likrentai.github.io/koreanrail/">Open the interactive page</a></p>
+      </article>
+
+    </div>
+
+    <h3 class="more">More projects by theme</h3>
+
+    <!-- ===== ADD A NEW PROJECT: copy this block into a theme below, newest first, and edit it =====
+      <article class="stop">
+        <h4><a href="https://likrentai.github.io/NAME/case-study.html">TITLE</a></h4>
+        <p>ONE-SENTENCE FINDING.</p>
+        <p class="note"><b>Data:</b> SOURCES. <b>Note:</b> ONE CHECK OR LIMIT.</p>
+        <p class="open">MONTH YEAR · <a href="https://likrentai.github.io/NAME/">Interactive page</a></p>
+      </article>
+    ===== -->
+
+    <!-- ===== THEME: Environment and energy ===== -->
+    <section class="theme env">
+      <h3 class="theme-name">Environment and energy</h3>
+
+      <!-- PROJECT: bkflood -->
+      <article class="stop">
+        <h4><a href="https://likrentai.github.io/bkflood/case-study.html">Bangkok floods 2026</a></h4>
+        <p>After the September rain, the flood defences decided where the water stayed, not the height of the land or the rain.</p>
+        <p class="note"><b>Data:</b> Sentinel-1 radar, FABDEM, CHIRPS, ERA5. <b>Note:</b> Tested with four rain sources; radar reads open land only.</p>
+        <p class="open">December 2026 · <a href="https://likrentai.github.io/bkflood/">Interactive page</a></p>
+      </article>
+
+      <!-- PROJECT: electricityeurope -->
+      <article class="stop">
+        <h4><a href="https://likrentai.github.io/electricityeurope/case-study.html">A year of electricity across Europe's borders</a></h4>
+        <p>In 2025 France was a net exporter in 98% of all hours and Italy in about 1%, while Germany changed sides 100 times.</p>
+        <p class="note"><b>Data:</b> ENTSO-E, Global Energy Monitor, Eurostat. <b>Note:</b> Net exports come close to published totals for four countries.</p>
+        <p class="open">December 2026 · <a href="https://likrentai.github.io/electricityeurope/">Interactive page</a></p>
+      </article>
+
+      <!-- PROJECT: beringstrait -->
+      <article class="stop">
+        <h4><a href="https://likrentai.github.io/beringstrait/case-study.html">The water melts the ice</a></h4>
+        <p>The Bering Strait carries about twice the heat it did in 1991, and in its warmest years the Chukchi Sea freezes latest.</p>
+        <p class="note"><b>Data:</b> University of Washington moorings, HYCOM, NOAA/NSIDC. <b>Note:</b> Model currents checked against 28 months of measurements.</p>
+        <p class="open">November 2026 · <a href="https://likrentai.github.io/beringstrait/">Interactive page</a></p>
+      </article>
+
+      <!-- PROJECT: santiagosmog -->
+      <article class="stop">
+        <h4><a href="https://likrentai.github.io/santiagosmog/case-study.html">Santiago under the lid</a></h4>
+        <p>During the June 2026 smog episode, pollution built up every night under a lid of cold air often less than 30 m deep.</p>
+        <p class="note"><b>Data:</b> SINCA through OpenAQ, ERA5, OpenStreetMap. <b>Note:</b> PM2.5 is a 24-hour average; many building heights are estimated.</p>
+        <p class="open">November 2026 · <a href="https://likrentai.github.io/santiagosmog/">Interactive page</a></p>
+      </article>
+
+      <!-- PROJECT: langtangflow -->
+      <article class="stop">
+        <h4><a href="https://likrentai.github.io/langtangflow/case-study.html">Seven hours to the plains</a></h4>
+        <p>The 2026 Langtang debris flow reached the Nepal border port in about seven minutes and the plains, 205 km down, in about seven hours.</p>
+        <p class="note"><b>Data:</b> OpenStreetMap, Sentinel-2, river gauge records. <b>Note:</b> A visual reconstruction; motion between reported times is designed, not measured.</p>
+        <p class="open">November 2026 · <a href="https://likrentai.github.io/langtangflow/">Interactive page</a></p>
+      </article>
+
+      <!-- PROJECT: birdradar -->
+      <article class="stop">
+        <h4><a href="https://likrentai.github.io/birdradar/case-study.html">Into the dark on a north wind</a></h4>
+        <p>On 17 October 2026, songbirds left about 15 minutes after dusk, in a wave that followed the sunset west across Europe.</p>
+        <p class="note"><b>Data:</b> Aloft weather radar data, ECMWF wind. <b>Note:</b> 67 radars, each compared with its own typical night; insects filtered out.</p>
+        <p class="open">November 2026 · <a href="https://likrentai.github.io/birdradar/">Interactive page</a></p>
+      </article>
+
+    </section>
+
+    <!-- ===== THEME: Railways and transport ===== -->
+    <section class="theme rail">
+      <h3 class="theme-name">Railways and transport</h3>
+
+      <!-- PROJECT: dutchknockon -->
+      <article class="stop">
+        <h4><a href="https://likrentai.github.io/dutchknockon/case-study.html">How far do train delays spread on the Dutch railway?</a></h4>
+        <p>Not far: knock-on delays fade within about an hour's travel of where they start, and cancelled trains are part of the reason.</p>
+        <p class="note"><b>Data:</b> Rijden de Treinen. <b>Note:</b> 634 incidents, compared with normal weekdays at the same place and time.</p>
+        <p class="open">November 2026 · <a href="https://likrentai.github.io/dutchknockon/">Interactive page</a></p>
+      </article>
+
+      <!-- PROJECT: spaintraintimes -->
+      <article class="stop">
+        <h4><a href="https://likrentai.github.io/spaintraintimes/case-study.html">Closer by train, but not for everyone</a></h4>
+        <p>Train times from Madrid fell to about 40% of their 1985 level for cities with high-speed track all the way. Other cities gained far less.</p>
+        <p class="note"><b>Data:</b> Renfe, Ouigo and Iryo timetables; scanned historical guides. <b>Note:</b> The 2010 and 2018 networks are reconstructed.</p>
+        <p class="open">November 2026 · <a href="https://likrentai.github.io/spaintraintimes/">Interactive page</a></p>
+      </article>
+
+      <!-- PROJECT: skarcticroute -->
+      <article class="stop">
+        <h4><a href="https://likrentai.github.io/skarcticroute/case-study.html">Nine days sooner, a quarter full</a></h4>
+        <p>Korea's first Arctic container voyage reached Europe about nine and a half days sooner than through Suez, with about a quarter of its space filled.</p>
+        <p class="note"><b>Data:</b> University of Bremen sea ice, Arctic Portal. <b>Note:</b> The route is reconstructed, within 2.1% of reported distances.</p>
+        <p class="open">October 2026 · <a href="https://likrentai.github.io/skarcticroute/">Interactive page</a></p>
+      </article>
+
+      <!-- PROJECT: seoulsubway -->
+      <article class="stop">
+        <h4><a href="https://likrentai.github.io/seoulsubway/case-study.html">Back to 98%: ten years of the Seoul subway</a></h4>
+        <p>Weekday ridership in September 2026 was back to 98% of its September 2019 level.</p>
+        <p class="note"><b>Data:</b> Seoul Open Data Plaza, Seoul Metro. <b>Note:</b> Hourly totals match daily card data to within 0.5%, leaving out one faulty month.</p>
+        <p class="open">October 2026 · <a href="https://seoulsubway.streamlit.app">Interactive page</a></p>
+      </article>
+
+      <!-- PROJECT: klmobility -->
+      <article class="stop">
+        <h4><a href="https://likrentai.github.io/klmobility/case-study.html">Who rides where, and when?</a></h4>
+        <p>Entries at Kuala Lumpur's TRX station tripled after its new mall opened, while the biggest hubs barely grew.</p>
+        <p class="note"><b>Data:</b> data.gov.my, OpenStreetMap, Kontur. <b>Note:</b> Shows the stations people used, not where their journeys began.</p>
+        <p class="open">October 2026 · <a href="https://likrentai.github.io/klmobility/">Interactive page</a></p>
+      </article>
+
+    </section>
+
+    <!-- ===== THEME: Cities and people ===== -->
+    <section class="theme city">
+      <h3 class="theme-name">Cities and people</h3>
+
+      <!-- PROJECT: hillrise -->
+      <article class="stop">
+        <h4><a href="https://likrentai.github.io/hillrise/case-study.html">High-rises on steep ground</a></h4>
+        <p>In Hong Kong's Mid-Levels, 95% of high-rises have a registered slope within 30 m. Penang builds on similar ground without a public register.</p>
+        <p class="note"><b>Data:</b> Hong Kong government slope and height data, FABDEM. <b>Note:</b> Shows steep ground, not whether any building is at risk.</p>
+        <p class="open">December 2026 · <a href="https://likrentai.github.io/hillrise/">Interactive page</a></p>
+      </article>
+
+      <!-- PROJECT: kita -->
+      <article class="stop">
+        <h4><a href="https://likrentai.github.io/kita/case-study.html">Kita: Malaysia in 3.2 million dots</a></h4>
+        <p>Half of the people in Malaysia live on about 2% of its land.</p>
+        <p class="note"><b>Data:</b> Department of Statistics Malaysia, Kontur. <b>Note:</b> Totals follow the 2020 census; dot positions are modelled.</p>
+        <p class="open">November 2026 · <a href="https://likrentai.github.io/kita/">Interactive page</a></p>
+      </article>
+
+      <!-- PROJECT: klreach -->
+      <article class="stop">
+        <h4><a href="https://likrentai.github.io/klreach/case-study.html">Flooded in 2021, served today?</a></h4>
+        <p>Where the 2021 flood signal was strongest in the Klang Valley, 69% of people are poorly served by walking and buses today, against 39% overall.</p>
+        <p class="note"><b>Data:</b> Sentinel-1 radar, OpenStreetMap, Prasarana timetables. <b>Note:</b> Flood method tested on two dry days.</p>
+        <p class="open">October 2026 · <a href="https://likrentai.github.io/klreach/story.html">Interactive page</a></p>
+      </article>
+
+    </section>
+
+  </section>
+
+  <!-- ============================================================
+       CONTACT: edit here
+       ============================================================ -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <!-- EMAIL: the address appears twice in the next line; change both -->
+    <p>Email: <a href="mailto:likrentai@gmail.com">likrentai@gmail.com</a></p>
+    <p>GitHub: <a href="https://github.com/likrentai">likrentai</a></p>
+  </section>
+
+  </main>
+
+  <footer>
+    <p>Data sources and licences are listed in each project. Fonts: Source Sans 3 and Source Serif 4, SIL Open Font License.</p>
+  </footer>
+
+</div>
+</body>
+</html>
