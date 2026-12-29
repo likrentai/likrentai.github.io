@@ -15,7 +15,7 @@ Everything is in `index.html` (text and styles, no JavaScript). Pictures are in 
 | Add a photo | Save it as `images/photo.jpg`, then remove the comment marks at `PHOTO` |
 | Email address | `EMAIL`, near the end (it appears twice in the line) |
 | Add a project | Copy the block at `ADD A NEW PROJECT` into a theme and edit it |
-| Feature another project | Edit one of the four `FEATURED` blocks, add a 16:9 picture to `images`, and move the old project into its theme |
+| Feature another project | Edit one of the six `FEATURED` blocks, add a 16:9 picture to `images`, and move the old project into its theme |
 
 To look at the page before uploading, open `index.html` in a browser.
 

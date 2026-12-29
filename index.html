@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lik Ren Tai: applied data scientist</title>
-<meta name="description" content="Open-data projects by Lik Ren Tai in environmental science and railway systems: interactive maps, case studies and scenario studies.">
+<meta name="description" content="Open-data projects by Lik Ren Tai in environmental science and railway systems: interactive maps, case studies, scenario studies and prediction studies.">
 <style>
 /* ============================================================
    SETTINGS: change these values to restyle the whole page
@@ -114,9 +114,9 @@ footer { border-top: 1px solid var(--rule); padding: 20px 0 48px; font-size: 0.8
        ============================================================ -->
   <section id="projects">
     <h2>Open-data projects</h2>
-    <p>These are independent, exploratory projects built with open data. Each has an interactive page and a write-up covering the question, data, findings and limits. Case studies look at what has happened; scenario studies explore what could happen. They are not peer reviewed.</p>
+    <p>These are independent, exploratory projects built with open data. Each has an interactive page and a write-up covering the question, data, findings and limits. Case studies look at what has happened, scenario studies explore what could happen, and prediction studies say what to expect and how sure we can be. They are not peer reviewed.</p>
 
-    <!-- ===== FEATURED PROJECTS: four blocks, each with a picture in the images folder ===== -->
+    <!-- ===== FEATURED PROJECTS: six blocks, each with a picture in the images folder ===== -->
     <div class="cards">
 
       <!-- FEATURED: hazetyphoon -->
@@ -141,11 +141,11 @@ footer { border-top: 1px solid var(--rule); padding: 20px 0 48px; font-size: 0.8
 
       <!-- FEATURED: klpriceskyline -->
       <article class="card">
-        <a href="https://likrentai.github.io/klpriceskyline/case-study.html"><img src="images/klpriceskyline.jpg" alt="3D map of Kuala Lumpur with high-rise buildings coloured by sale price" width="1120" height="630"></a>
+        <a href="https://likrentai.github.io/klpriceskyline/case-study.html"><img src="images/klpriceskyline.jpg" alt="3D map of central Kuala Lumpur with high-rise buildings coloured by median sale price and new projects marked with diamonds" width="1120" height="630"></a>
         <p class="kind">Cities · Case study · December 2026</p>
         <h3><a href="https://likrentai.github.io/klpriceskyline/case-study.html">KL Price Skyline</a></h3>
-        <p>Compared building by building, Kuala Lumpur's high-rise prices barely moved from 2021 to 2026. Headline jumps came mostly from which buildings sold.</p>
-        <p class="note"><b>Data:</b> NAPIC property transactions, OpenStreetMap. <b>Note:</b> 26,353 recorded sales, of which 17,556 were placed on their buildings.</p>
+        <p>Most new high-rise projects in Kuala Lumpur ask more than buyers have recently paid nearby, while prices of the same buildings have barely moved since 2021.</p>
+        <p class="note"><b>Data:</b> NAPIC property transactions, OpenStreetMap, developers' published prices. <b>Note:</b> 26,353 recorded sales; asking prices are not sale prices.</p>
         <p class="open"><a href="https://likrentai.github.io/klpriceskyline/">Open the interactive page</a></p>
       </article>
 
@@ -159,11 +159,33 @@ footer { border-top: 1px solid var(--rule); padding: 20px 0 48px; font-size: 0.8
         <p class="open"><a href="https://likrentai.github.io/koreanrail/">Open the interactive page</a></p>
       </article>
 
+      <!-- FEATURED: tonlesap2027 -->
+      <article class="card">
+        <a href="https://likrentai.github.io/tonlesap2027/prediction-study.html"><img src="images/tonlesap2027.jpg" alt="3D map of the Tonle Sap lake as predicted for 31 July 2027, smaller than the white line of an average July" width="1120" height="630"></a>
+        <p class="kind">Environment · Prediction study · December 2026</p>
+        <h3><a href="https://likrentai.github.io/tonlesap2027/prediction-study.html">How low will the Tonle Sap stand in 2027?</a></h3>
+        <p>After the strong El Niño of 2026, Cambodia's great lake is predicted to be about 44% smaller than average on 31 July 2027.</p>
+        <p class="note"><b>Data:</b> Mekong River Commission water levels, NOAA El Niño index. <b>Note:</b> The 80% range is 25% to 56% smaller, and probably too narrow. Not an official forecast.</p>
+        <p class="open"><a href="https://likrentai.github.io/tonlesap2027/">Open the interactive page</a></p>
+      </article>
+
+      <!-- FEATURED: langtangflow -->
+      <article class="card">
+        <a href="https://likrentai.github.io/langtangflow/case-study.html"><img src="images/langtangflow.jpg" alt="3D view of the debris flow route in Nepal, from the snowy Himalaya at Rasuwagadhi down to the plains at Gaidakot, with arrival times" width="1120" height="630"></a>
+        <p class="kind">Environment · Case study · November 2026</p>
+        <h3><a href="https://likrentai.github.io/langtangflow/case-study.html">Seven hours to the plains</a></h3>
+        <p>The 2026 Langtang debris flow reached the Nepal border port in about seven minutes and the plains, 205 km down, in about seven hours.</p>
+        <p class="note"><b>Data:</b> OpenStreetMap, Sentinel-2, river gauge records. <b>Note:</b> A visual reconstruction; motion between reported times is designed, not measured.</p>
+        <p class="open"><a href="https://likrentai.github.io/langtangflow/">Open the interactive page</a></p>
+      </article>
+
     </div>
 
     <h3 class="more">More projects by theme</h3>
 
-    <!-- ===== ADD A NEW PROJECT: copy this block into a theme below, newest first, and edit it =====
+    <!-- ===== ADD A NEW PROJECT: copy this block into a theme below, newest first, and edit it.
+         For a scenario or prediction study, change case-study.html to its file name
+         and start the last line with "Scenario study · " or "Prediction study · " =====
       <article class="stop">
         <h4><a href="https://likrentai.github.io/NAME/case-study.html">TITLE</a></h4>
         <p>ONE-SENTENCE FINDING.</p>
@@ -175,6 +197,14 @@ footer { border-top: 1px solid var(--rule); padding: 20px 0 48px; font-size: 0.8
     <!-- ===== THEME: Environment and energy ===== -->
     <section class="theme env">
       <h3 class="theme-name">Environment and energy</h3>
+
+      <!-- PROJECT: sahelrain -->
+      <article class="stop">
+        <h4><a href="https://likrentai.github.io/sahelrain/prediction-study.html">Predicting summer rain in the western Sahel</a></h4>
+        <p>Before the rain begins, the sea adds little to what recent years already tell us: the average miss falls only from 52 to 50 mm.</p>
+        <p class="note"><b>Data:</b> GPCC rain, NOAA sea temperatures, CHIRPS. <b>Note:</b> Tested once on 21 summers the model had never seen; the gain could still be zero.</p>
+        <p class="open">Prediction study · December 2026 · <a href="https://likrentai.github.io/sahelrain/">Interactive page</a></p>
+      </article>
 
       <!-- PROJECT: bkflood -->
       <article class="stop">
@@ -206,14 +236,6 @@ footer { border-top: 1px solid var(--rule); padding: 20px 0 48px; font-size: 0.8
         <p>During the June 2026 smog episode, pollution built up every night under a lid of cold air often less than 30 m deep.</p>
         <p class="note"><b>Data:</b> SINCA through OpenAQ, ERA5, OpenStreetMap. <b>Note:</b> PM2.5 is a 24-hour average; many building heights are estimated.</p>
         <p class="open">November 2026 · <a href="https://likrentai.github.io/santiagosmog/">Interactive page</a></p>
-      </article>
-
-      <!-- PROJECT: langtangflow -->
-      <article class="stop">
-        <h4><a href="https://likrentai.github.io/langtangflow/case-study.html">Seven hours to the plains</a></h4>
-        <p>The 2026 Langtang debris flow reached the Nepal border port in about seven minutes and the plains, 205 km down, in about seven hours.</p>
-        <p class="note"><b>Data:</b> OpenStreetMap, Sentinel-2, river gauge records. <b>Note:</b> A visual reconstruction; motion between reported times is designed, not measured.</p>
-        <p class="open">November 2026 · <a href="https://likrentai.github.io/langtangflow/">Interactive page</a></p>
       </article>
 
       <!-- PROJECT: birdradar -->
@@ -275,6 +297,14 @@ footer { border-top: 1px solid var(--rule); padding: 20px 0 48px; font-size: 0.8
     <!-- ===== THEME: Cities and people ===== -->
     <section class="theme city">
       <h3 class="theme-name">Cities and people</h3>
+
+      <!-- PROJECT: jbpriceskyline -->
+      <article class="stop">
+        <h4><a href="https://likrentai.github.io/jbpriceskyline/case-study.html">JB Price Skyline</a></h4>
+        <p>At RM1m or more, Johor Bahru is mainly a market of landed houses: they make up 83% of the recorded sales at that price.</p>
+        <p class="note"><b>Data:</b> NAPIC property transactions, OpenStreetMap, developers' published prices. <b>Note:</b> 48,635 recorded sales; asking prices are not sale prices.</p>
+        <p class="open">December 2026 · <a href="https://likrentai.github.io/jbpriceskyline/">Interactive page</a></p>
+      </article>
 
       <!-- PROJECT: hillrise -->
       <article class="stop">
